@@ -1,11 +1,25 @@
-# AI Stock Research Assistant
+# 📈 AI Stock Research Assistant
 
-A 5-agent LangGraph research assistant, built on the same pattern as the
-Travel Planner project: Gemini for LLM calls, Tavily for real web search,
-a per-agent tracer, and an `InMemorySaver` checkpointer for chat memory.
+An AI-powered multi-agent Stock Research Assistant built with **LangGraph**, **Google Gemini 2.5 Flash**, **Tavily Search**, **Streamlit**, and **Human-in-the-Loop (HITL)**.
 
-**This tool is for research summaries only — it is not financial advice**
-and deliberately never outputs a buy/sell/hold recommendation (see Notes).
+The application performs company research through multiple AI agents, allows human verification before expensive research begins, and generates a structured research briefing with run metrics and execution history.
+
+The application uses a **5-agent LangGraph workflow** with Google Gemini for LLM reasoning, Tavily Search for real-time web research, and an `InMemorySaver` checkpointer to support Human-in-the-Loop (HITL) workflows and conversation state.
+
+**This tool is for research summaries only — it is not financial advice** and deliberately never outputs a buy/sell/hold recommendation (see Notes).
+
+## Features
+
+- Multi-Agent architecture using LangGraph
+- Supervisor Agent for company and ticker identification
+- Human-in-the-Loop (HITL) approval workflow
+- Real-time stock news using Tavily Search
+- Fundamentals analysis using Google Gemini
+- Risk assessment agent
+- AI-generated research briefing
+- Run metrics (tokens, latency, API cost, search count)
+- Run history tracking
+- Streamlit-based interactive interface
 
 ## Project structure
 
@@ -44,7 +58,33 @@ stock_research_assistant/
 ## Pipeline
 
 ```
-START → supervisor → [ 🧑 human checkpoint ] → news → fundamentals → risk → formatter → END
+                User
+                  │
+                  ▼
+          Streamlit Interface
+                  │
+                  ▼
+         Supervisor Agent
+                  │
+                  ▼
+      Human-in-the-Loop Review
+                  │
+        Approve / Correct
+                  │
+                  ▼
+             News Agent
+                  │
+                  ▼
+      Fundamentals Agent
+                  │
+                  ▼
+             Risk Agent
+                  │
+                  ▼
+          Formatter Agent
+                  │
+                  ▼
+           Final Report
 ```
 
 ### Human-in-the-loop (HITL) checkpoint
@@ -80,12 +120,14 @@ and come back, and the review card will still be there waiting.
 
 ```bash
 cd stock_research_assistant
+
 pip install -r requirements.txt
-cp .env.example .env
+
 ```
 
-Fill in `.env`:
-```
+Create a `.env` file in the project root and add:
+
+```env
 GOOGLE_API_KEY=your_gemini_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
@@ -109,3 +151,26 @@ streamlit run app.py
   it's the right way to handle financial topics generally.
 - Cost estimates use Gemini 2.5 Flash pricing — verify current rates at
   https://ai.google.dev/gemini-api/docs/pricing.
+
+
+## Technologies
+
+### AI & LLM
+
+- Google Gemini 2.5 Flash
+- LangGraph
+- LangChain
+
+### Backend
+
+- Python 3.13
+- Streamlit
+
+### Search
+
+- Tavily Search API
+
+### Supporting Libraries
+
+- TypedDict
+- Uvicorn
